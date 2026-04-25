@@ -1,4 +1,6 @@
 import os
+import asyncio
+import random
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -10,7 +12,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "✅ Bot activo.\n"
         "Comandos:\n"
-        "/ahora - enviar aviso ahora\n"
+        "/ahora - aviso con retraso 30-50 seg\n"
         "/help - ayuda\n\n"
         "También puedes escribir: puerta, coche, cocina..."
     )
@@ -19,6 +21,9 @@ async def help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Usa /ahora o escribe puerta/coche/cocina")
 
 async def ahora(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("⏳ Aviso programado...")
+    espera = random.randint(30, 50)
+    await asyncio.sleep(espera)
     await update.message.reply_text("🚪 Registro disponible")
 
 async def texto(update: Update, context: ContextTypes.DEFAULT_TYPE):
